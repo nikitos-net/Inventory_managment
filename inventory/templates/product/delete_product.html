@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Удалить товар</title>
+</head>
+<body>
+    <h1>Удалить товар</h1>
+    <form method="post">{% csrf_token %}
+        <p>Are you sure you want to delete "{{ object }}"?</p>
+        {{ form }}
+        <input type="submit" value="Confirm">
+    </form>
+    <p><a href="..">Отмена</a></p>
+</body>
+</html> 
+
+

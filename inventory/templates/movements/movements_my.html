@@ -1,0 +1,43 @@
+{% extends 'movements/base.html' %}
+{% block content %}
+
+    <div class="movements-list">
+        {# --- Основной список инвентаря --- #}
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li {% if message.tags %} class="{{ message.tags }}"{% endif %}>
+                            {{ message }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% if movements_list %}
+            <ul>
+            {% for item in movements_list %}
+                <li>
+                    <p>
+                        {{ item }}
+                        {% if not item.is_processed %}
+                        <form method="post" action="{% url 'apply_movement' item.pk %}">
+                            {% csrf_token %}
+                            <button type="submit">
+                                Применить
+                            </button>
+                        </form>
+                        {% else %}
+                            Применено
+                        {% endif %}
+                    </p>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>Движений нет.</p>
+        {% endif %}
+        <p><a href="{% url 'movements_create' %}">Добавить движение</a></p>
+        <p><a href="..">Назад</a></p>
+
+    </div>
+
+{% endblock %}

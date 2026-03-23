@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Все заявки</title>
+</head>
+<body>
+    <h1>Все заявки</h1>
+    
+    {% for request in requests %}
+    <div>
+        <hr>
+        <h3>{{ request.subject }}</h3>
+        <p><strong>От:</strong> {{ request.user.username }}</p>
+        <p><strong>Статус:</strong> {{ request.get_status_display }}</p>
+        <p><strong>Дата:</strong> {{ request.created_at|date:"d.m.Y H:i" }}</p>
+        <p><strong>Сообщение:</strong> {{ request.message }}</p>
+        <a href="{% url 'respond_request' request.pk %}">Ответить</a>
+        <hr>
+    </div>
+    {% empty %}
+    <p>Нет заявок</p>
+    {% endfor %}
+    <a href="{% url 'index' %}">На главную</a>
+</body>
+</html>

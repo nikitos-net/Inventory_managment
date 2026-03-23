@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ответ на заявку</title>
+</head>
+<body>
+    <h1>Ответ на заявку</h1>
+    
+    <p><strong>От:</strong> {{ object.user.username }}</p>
+    <p><strong>Тема:</strong> {{ object.subject }}</p>
+    <p><strong>Сообщение:</strong> {{ object.message }}</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить ответ</button>
+    </form>
+    
+    <a href="{% url 'all_requests' %}">Назад к заявкам</a>
+</body>
+</html>

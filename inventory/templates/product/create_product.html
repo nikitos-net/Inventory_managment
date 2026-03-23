@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Создать новый товар</title>
+</head>
+<body>
+    <h1>Создать новый товар</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить продукт</button>
+    </form>
+    <p><a href="{% url 'add_inventory' %}">Назад</a></p>
+    <p><a href="{% url 'index' %}">Вернуться на главную</a></p>
+</body>
+</html> 

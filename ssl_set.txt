@@ -1,0 +1,7 @@
+poetry add django-environ
+poetry add django-extensions pyopenssl werkzeug
+Get-ChildItem -Path C:\ -Name openssl.cnf -Recurse -ErrorAction SilentlyContinue
+openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 365 -nodes -subj "/C=RU/ST=Moscow/L=Moscow/O=Development/CN=localhost" -config "C:\Users\mrlig\anaconda3\Library\ssl\openssl.cnf"
+openssl x509 -in ssl_certs\cert.pem -text -noout
+poetry run python manage.py runserver_plus --cert-file ssl_certs\cert.pem --key-file ssl_certs\key.pem
+poetry run celery -A business worker --pool=solo -l info

@@ -1,0 +1,48 @@
+[project]
+name = "config"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "blazuryk"}
+]
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "django (>=5.2.6,<6.0.0)",
+    "django-debug-toolbar (>=6.0.0,<7.0.0)",
+    "django-import-export (>=4.3.10,<5.0.0)",
+    "pillow (>=11.3.0,<12.0.0)",
+    "django-environ (>=0.12.0,<0.13.0)",
+    "django-extensions (>=4.1,<5.0)",
+    "pyopenssl (>=25.3.0,<26.0.0)",
+    "werkzeug (>=3.1.3,<4.0.0)",
+    "loguru (>=0.7.3,<0.8.0)",
+    "celery (>=5.5.3,<6.0.0)",
+    "redis (>=7.0.1,<8.0.0)",
+    "requests (>=2.32.5,<3.0.0)",
+    "python-telegram-bot (>=22.5,<23.0)",
+    "gunicorn (>=23.0.0,<24.0.0)",
+    "waitress (>=3.0.2,<4.0.0)",
+    "djangorestframework (>=3.16.1,<4.0.0)",
+    "httpx (>=0.28.1,<0.29.0)",
+    "fastapi (>=0.122.0,<0.123.0)",
+    "pydantic-settings (>=2.12.0,<3.0.0)"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.12.12"
+pre-commit = "^4.3.0"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-select = ["I"]  # сортировка импортов
+fix = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

@@ -1,0 +1,20 @@
+image: python:3.11
+
+stages:
+  - lint
+  - test
+
+before_script:
+  - pip install poetry
+  - poetry install
+
+lint:
+  stage: lint
+  script:
+    - poetry run ruff check .
+    - poetry run ruff format --check .
+
+test:
+  stage: test
+  script:
+    - poetry run python manage.py test

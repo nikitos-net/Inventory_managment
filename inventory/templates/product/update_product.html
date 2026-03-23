@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Обновить товар</title>
+</head>
+<body>
+    <h1>Обновить товар</h1>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Update">
+    </form>
+    <p><a href="..">Отмена</a></p>
+</body>
+</html> 

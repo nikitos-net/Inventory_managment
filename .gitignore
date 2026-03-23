@@ -1,0 +1,6 @@
+*__pycache__
+*/__pycache__/
+/media
+/ssl_certs
+/staticfiles
+/logs

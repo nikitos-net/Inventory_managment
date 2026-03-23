@@ -1,0 +1,152 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+
+    <div class="sorting-controls">
+        <h3>Сортировка:</h3>
+        
+        {# Ссылка для сортировки по названию товара (ASC/DESC) #}
+        {% url 'index' as current_url %} {# Предполагаем, что имя URL - 'index' #}
+
+        {# Проверяем текущий параметр сортировки #}
+        {% if current_sort_param == 'product__name' %} {# Сортировка по названию ASC (по умолчанию) #}
+            <a href="?sort=-product__name&filter={{current_filter_param}}&q={{search_param}}&search_field={{search_field_param}}&page=1">Название товара (&darr;)</a>
+        {% elif current_sort_param == '-product__name' %} {# Сортировка по названию DESC #}
+            <a href="?sort=product__name&filter={{current_filter_param}}&q={{search_param}}&search_field={{search_field_param}}&page=1">Название товара (&uarr;)</a>
+        {% else %}
+            <a href="?sort=product__name&filter={{current_filter_param}}&q={{search_param}}&search_field={{search_field_param}}&page=1">Название товара</a>
+        {% endif %}
+        
+        {# Разделитель #}
+        | 
+
+        {# Ссылка для сортировки по количеству (ASC/DESC) #}
+        {% if current_sort_param == 'quantity_on_hand' %} {# Сортировка по количеству ASC #}
+            <a href="?sort=-quantity_on_hand&filter={{current_filter_param}}&q={{search_param}}&search_field={{search_field_param}}&page=1">Количество (&darr;)</a>
+        {% elif current_sort_param == '-quantity_on_hand' %} {# Сортировка по количеству DESC #}
+            <a href="?sort=quantity_on_hand&filter={{current_filter_param}}&q={{search_param}}&search_field={{search_field_param}}&page=1">Количество (&uarr;)</a>
+        {% else %}
+            <a href="?sort=quantity_on_hand&filter={{current_filter_param}}&q={{search_param}}&search_field={{search_field_param}}&page=1">Количество</a>
+        {% endif %}
+    </div>
+
+    <hr>
+
+    <div class="filter-controls">
+        <h3>Категория:</h3>
+        {% for category in categories %}
+           <a href="?sort={{current_sort_param}}&filter={{category.id}}&q={{search_param}}&search_field={{search_field_param}}&page=1">{{category}}</a> | 
+        {% endfor %}
+        <a href="?sort={{current_sort_param}}&q={{search_param}}&search_field={{search_field_param}}&page=1"> Все</a>
+    </div>
+
+    <hr>
+
+    <div class="search-controls">
+        <search>
+            <form action="/inventory/" method="get">
+                <input type="search" name="q" value="{{search_param}}" placeholder="Что ищем?">
+                <select name="search_field">
+                    <option value="SKU"
+                        {% if search_field_param == 'sku' %} selected {% endif %}>
+                        Код товара
+                    </option>
+                    <option value="name"
+                        {% if search_field_param == 'name' %} selected {% endif %}>
+                        Название
+                    </option>
+                </select>
+                <span>Сортировка:</span>
+                <select name="sort">
+                    <option value="quantity_on_hand" 
+                        {% if current_sort_param == 'quantity_on_hand' %} selected {% endif %}>
+                        Количество по возрастанию
+                    </option>
+                    <option value="-quantity_on_hand" 
+                        {% if current_sort_param == '-quantity_on_hand' %} selected {% endif %}>
+                        Количество по убыванию
+                    </option>
+                    <option value="product__name" 
+                        {% if current_sort_param == 'product__name' %} selected {% endif %}>
+                        В алфавитном порядке
+                    </option>
+                    <option value="-product__name" 
+                        {% if current_sort_param == '-product__name' %} selected {% endif %}>
+                        В обратном алфавитном порядке
+                    </option>
+                </select>
+                <span>Категория:</span>
+                <select name="filter">
+                    <option value="" selected>
+                        Все
+                    </option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}" 
+                            {% if current_filter_param == category.id|stringformat:"s" %}selected{% endif %}>
+                            {{category}}
+                        </option>
+                    {% endfor %}
+                </select>
+                <input type="hidden" name="page" value=1 />
+                <button type="submit">Найти</button>
+            </form>
+        </search>
+    </div>
+
+    <div class="inventory-list">
+        {# --- Основной список инвентаря --- #}
+        {% if inventory_list %}
+            <ul>
+            {% for item in inventory_list %}
+                <li>
+                    <a href="{{item.product.id}}">
+                        {{ item.product.name }} (SKU: {{ item.product.sku }}):
+                        {{ item.quantity_on_hand }} {{ item.product.unit_of_measure }}
+                        {% if item.reorder_level is not None %}
+                            (Уровень заказа: {{ item.reorder_level }})
+                        {% endif %}
+                    </a>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>Инвентарь пуст.</p>
+        {% endif %}
+    </div>
+
+    <hr>
+    <div class="nav">
+        <a href="{% url 'add_inventory' %}">Добавить товар</a>
+        <a href="{% url 'movements' %}">Список движений</a>
+        <a href="{% url 'home' %}">Личный кабинет</a>
+    </div>
+
+    <div class="pagination">
+        {% if inventory_list.has_previous %}
+            <a href="?sort={{current_sort_param}}&filter={{current_filter_param}}&q={{search_param}}&search_field={{search_field_param}}&page=1">Первая</a>
+            <a href="?sort={{current_sort_param}}&filter={{current_filter_param}}&q={{search_param}}&search_field={{search_field_param}}&page={{ inventory_list.previous_page_number }}">Назад</a>
+        {% endif %}
+
+        Страница {{ inventory_list.number }} из {{ inventory_list.paginator.num_pages }} категоря {{category.id}}
+
+        {% if inventory_list.has_next %}
+            <a href="?sort={{current_sort_param}}&filter={{current_filter_param}}&q={{search_param}}&search_field={{search_field_param}}&page={{ inventory_list.next_page_number }}">Вперед</a>
+            <a href="?sort={{current_sort_param}}&filter={{current_filter_param}}&q={{search_param}}&search_field={{search_field_param}}&page={{ inventory_list.paginator.num_pages }}">Последняя</a>
+        {% endif %}
+    </div>
+
+    <div>
+        Всего записей: {{ inventory_list.paginator.count }}
+    </div>
+    
+    <div class="support">
+        <a href="{% url 'index' %}">Главная</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'create_support' %}">Поддержка</a>
+            <a href="{% url 'my_requests' %}">Мои заявки</a>
+            {% if user.role == 'admin' %}
+                <a href="{% url 'all_requests' %}">Все заявки</a>
+            {% endif %}
+        {% endif %}
+    </div>
+
+{% endblock %}

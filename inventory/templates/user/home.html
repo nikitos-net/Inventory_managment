@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Главная страница</title>
+</head>
+<body>
+    <h2>Добро пожаловать!</h2>
+    {% if user.is_authenticated %}
+        <p>Вы вошли как {{ user.username }}.</p>
+        <div class="profile-info">
+            <div class="avatar">
+                {% if user.profile.avatar %}
+                    <img src="{{ user.profile.avatar.url }}" alt="Аватар {{ user.username }}" width="150">
+                {% else %}
+                    <div>Аватар не установлен</div>
+                {% endif %}
+            </div>
+            
+            <div class="bio">
+                <h3>Биография:</h3>
+                {% if user.profile.bio %}
+                    <p>{{ user.profile.bio|linebreaks }}</p>
+                {% else %}
+                    <p>Биография не заполнена</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <a href="{% url 'edit_profile' %}">Редактировать профиль</a>
+        <br>
+        <a href="{% url 'index' %}">На главную</a>
+        <br>
+        <p><a href="{% url 'logout' %}">Выйти</a></p>
+
+    {% else %}
+        <p><a href="{% url 'login' %}">Войти</a> или <a href="{% url 'signup' %}">Зарегистрироваться</a>.</p>
+    {% endif %}
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li {% if message.tags %} class="{{ message.tags }}"{% endif %}>
+                        {{ message }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

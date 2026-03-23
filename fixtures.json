@@ -1,0 +1,494 @@
+[
+{
+    "model": "inventory.productcategory",
+    "pk": 1,
+    "fields": {
+        "name": "Электроника",
+        "description": "Техника и электронные устройства"
+    }
+},
+{
+    "model": "inventory.productcategory",
+    "pk": 2,
+    "fields": {
+        "name": "Офисные товары",
+        "description": "Канцелярия и офисные принадлежности"
+    }
+},
+{
+    "model": "inventory.productcategory",
+    "pk": 3,
+    "fields": {
+        "name": "Хозтовары",
+        "description": "Хозяйственные товары и бытовая химия"
+    }
+},
+{
+    "model": "inventory.productcategory",
+    "pk": 4,
+    "fields": {
+        "name": "Мебель",
+        "description": "Офисная и корпусная мебель"
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 1,
+    "fields": {
+        "name": "Ноутбук Dell XPS 13",
+        "description": "13-дюймовый ультрабук с процессором Intel Core i7",
+        "sku": "DLXPS13001",
+        "category": 1,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 2,
+    "fields": {
+        "name": "Мышь беспроводная Logitech",
+        "description": "Беспроводная компьютерная мышь",
+        "sku": "LGWMS002",
+        "category": 1,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 3,
+    "fields": {
+        "name": "Клавиатура механическая",
+        "description": "Механическая клавиатура с подсветкой",
+        "sku": "MECHKB003",
+        "category": 1,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 4,
+    "fields": {
+        "name": "Монитор 24 дюйма",
+        "description": "Монитор Full HD 24 дюйма",
+        "sku": "MON24F004",
+        "category": 1,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 5,
+    "fields": {
+        "name": "Бумага А4",
+        "description": "Офисная бумага для принтера",
+        "sku": "PAPERA4005",
+        "category": 2,
+        "unit_of_measure": "пачка",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 6,
+    "fields": {
+        "name": "Ручка шариковая синяя",
+        "description": "Шариковая ручка с синими чернилами",
+        "sku": "PENBLU006",
+        "category": 2,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 7,
+    "fields": {
+        "name": "Карандаш черный",
+        "description": "Простой черный карандаш",
+        "sku": "PENCIL007",
+        "category": 2,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 8,
+    "fields": {
+        "name": "Степлер металлический",
+        "description": "Металлический степлер для бумаги",
+        "sku": "STAPL008",
+        "category": 2,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 9,
+    "fields": {
+        "name": "Скотч прозрачный",
+        "description": "Прозрачный канцелярский скотч",
+        "sku": "TAPE009",
+        "category": 2,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 10,
+    "fields": {
+        "name": "Моющее средство для окон",
+        "description": "Средство для мытья стекол и окон",
+        "sku": "WINCLN010",
+        "category": 3,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 11,
+    "fields": {
+        "name": "Мыло жидкое",
+        "description": "Жидкое мыло для рук",
+        "sku": "SOAP011",
+        "category": 3,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 12,
+    "fields": {
+        "name": "Бумажные полотенца",
+        "description": "Рулон бумажных полотенец",
+        "sku": "TOWEL012",
+        "category": 3,
+        "unit_of_measure": "рулон",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 13,
+    "fields": {
+        "name": "Мешки для мусора",
+        "description": "Прочные мешки для мусора 120л",
+        "sku": "BAG013",
+        "category": 3,
+        "unit_of_measure": "уп",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 14,
+    "fields": {
+        "name": "Офисное кресло",
+        "description": "Эргономичное офисное кресло",
+        "sku": "CHAIR014",
+        "category": 4,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 15,
+    "fields": {
+        "name": "Письменный стол",
+        "description": "Деревянный письменный стол",
+        "sku": "DESK015",
+        "category": 4,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 16,
+    "fields": {
+        "name": "Шкаф для документов",
+        "description": "Металлический шкаф для хранения документов",
+        "sku": "CABIN016",
+        "category": 4,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 17,
+    "fields": {
+        "name": "Полка настенная",
+        "description": "Настенная полка для книг",
+        "sku": "SHELF017",
+        "category": 4,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 18,
+    "fields": {
+        "name": "Наушники беспроводные",
+        "description": "Беспроводные наушники с шумоподавлением",
+        "sku": "HPHONE018",
+        "category": 1,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 19,
+    "fields": {
+        "name": "Блокнот А5",
+        "description": "Блокнот в твердой обложке",
+        "sku": "NOTE019",
+        "category": 2,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.product",
+    "pk": 20,
+    "fields": {
+        "name": "Освежитель воздуха",
+        "description": "Освежитель воздуха с цитрусовым ароматом",
+        "sku": "AIRFR020",
+        "category": 3,
+        "unit_of_measure": "шт",
+        "image": "",
+        "document": ""
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 1,
+    "fields": {
+        "product": 1,
+        "quantity_on_hand": 5,
+        "reorder_level": 2,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 2,
+    "fields": {
+        "product": 2,
+        "quantity_on_hand": 25,
+        "reorder_level": 10,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 3,
+    "fields": {
+        "product": 3,
+        "quantity_on_hand": 15,
+        "reorder_level": 5,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 4,
+    "fields": {
+        "product": 4,
+        "quantity_on_hand": 8,
+        "reorder_level": 3,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 5,
+    "fields": {
+        "product": 5,
+        "quantity_on_hand": 50,
+        "reorder_level": 20,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 6,
+    "fields": {
+        "product": 6,
+        "quantity_on_hand": 100,
+        "reorder_level": 50,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 7,
+    "fields": {
+        "product": 7,
+        "quantity_on_hand": 80,
+        "reorder_level": 30,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 8,
+    "fields": {
+        "product": 8,
+        "quantity_on_hand": 12,
+        "reorder_level": 5,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 9,
+    "fields": {
+        "product": 9,
+        "quantity_on_hand": 30,
+        "reorder_level": 10,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 10,
+    "fields": {
+        "product": 10,
+        "quantity_on_hand": 18,
+        "reorder_level": 8,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 11,
+    "fields": {
+        "product": 11,
+        "quantity_on_hand": 22,
+        "reorder_level": 10,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 12,
+    "fields": {
+        "product": 12,
+        "quantity_on_hand": 35,
+        "reorder_level": 15,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 13,
+    "fields": {
+        "product": 13,
+        "quantity_on_hand": 40,
+        "reorder_level": 20,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 14,
+    "fields": {
+        "product": 14,
+        "quantity_on_hand": 6,
+        "reorder_level": 2,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 15,
+    "fields": {
+        "product": 15,
+        "quantity_on_hand": 4,
+        "reorder_level": 1,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 16,
+    "fields": {
+        "product": 16,
+        "quantity_on_hand": 3,
+        "reorder_level": 1,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 17,
+    "fields": {
+        "product": 17,
+        "quantity_on_hand": 10,
+        "reorder_level": 4,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 18,
+    "fields": {
+        "product": 18,
+        "quantity_on_hand": 7,
+        "reorder_level": 3,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 19,
+    "fields": {
+        "product": 19,
+        "quantity_on_hand": 45,
+        "reorder_level": 20,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+},
+{
+    "model": "inventory.inventory",
+    "pk": 20,
+    "fields": {
+        "product": 20,
+        "quantity_on_hand": 28,
+        "reorder_level": 12,
+        "last_counted_at": "2024-01-15T10:00:00Z"
+    }
+}
+]

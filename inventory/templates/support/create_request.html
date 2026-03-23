@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Обратная связь</title>
+</head>
+<body>
+    <h1>Обратная связь</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить</button>
+    </form>
+    
+    <a href="{% url 'my_requests' %}">Мои заявки</a>
+    <a href="{% url 'index' %}">На главную</a>
+</body>
+</html>
